@@ -78,7 +78,7 @@ export default {
 
     try {
       const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        'https://generativelanguage.googleapis.com/v1beta/interactions',
         {
           method: 'POST',
           headers: {
@@ -86,13 +86,10 @@ export default {
             'x-goog-api-key': env.GEMINI_API_KEY,
           },
           body: JSON.stringify({
-            system_instruction: {
-              parts: [{
-                text: 'تو سوجی هستی، یک دستیار صوتی فارسی‌زبان. طبیعی، گرم، محاوره‌ای و کوتاه حرف بزن. معمولاً در ۱ تا ۳ جمله پاسخ بده تا برای خواندن با صدای بلند مناسب باشد. از ایموجی، تیتر و فهرست استفاده نکن مگر کاربر صریحاً بخواهد. اطلاعات را جعل نکن. در موضوعات حساس یا خطرناک، ایمن و مسئولانه پاسخ بده.',
-              }],
-            },
-            contents: [{ role: 'user', parts: [{ text: message }] }],
-            generationConfig: { maxOutputTokens: 220, temperature: 0.8 },
+            model,
+            input: message,
+            system_instruction: 'تو سوجی هستی، یک دستیار صوتی فارسی‌زبان. طبیعی، گرم، محاوره‌ای و کوتاه حرف بزن. معمولاً در ۱ تا ۳ جمله پاسخ بده تا برای خواندن با صدای بلند مناسب باشد. از ایموجی، تیتر و فهرست استفاده نکن مگر کاربر صریحاً بخواهد. اطلاعات را جعل نکن. در موضوعات حساس یا خطرناک، ایمن و مسئولانه پاسخ بده.',
+            generation_config: { max_output_tokens: 220, temperature: 0.8 },
           }),
         },
       );
@@ -106,10 +103,14 @@ export default {
         return json({ error: 'سرویس هوش مصنوعی فعلاً پاسخ نداد.' }, 502);
       }
 
-      const reply = (data.candidates?.[0]?.content?.parts || [])
-        .map((part) => part.text || '')
-        .join('\n')
-        .trim();
+      const reply = typeof data.output_text === 'string'
+        ? data.output_text.trim()
+        : (data.steps || [])
+            .filter((step) => step.type === 'model_output')
+            .flatMap((step) => step.content || [])
+            .map((part) => part.text || '')
+            .join('\\n')
+            .trim();
 
       return json({ reply: reply || 'جوابی پیدا نکردم.' });
     } catch (error) {
