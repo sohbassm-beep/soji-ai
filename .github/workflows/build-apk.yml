@@ -36,6 +36,8 @@ jobs:
               s = s.replace('ndkVersion = flutter.ndkVersion', 'ndkVersion = "27.0.12077973"')
               gradle.write_text(s)
           PY
+      - name: Remove generated placeholder test
+        run: rm -f test/widget_test.dart
       - name: Install packages
         run: flutter pub get
       - name: Analyze
