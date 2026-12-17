@@ -1,16 +1,17 @@
 name: soji_ai
-description: Persian voice-first AI assistant with holographic avatar.
+description: Fully on-device Persian AI assistant for Android.
 publish_to: "none"
-version: 1.0.0+1
+version: 2.0.0+2
 environment:
   sdk: ">=3.3.0 <4.0.0"
 dependencies:
   flutter:
     sdk: flutter
-  speech_to_text: ^7.0.0
+  llama_flutter_android: ^0.2.6
+  dio: ^5.8.0
+  path_provider: ^2.1.5
+  shared_preferences: ^2.5.3
   flutter_tts: ^4.2.0
-  http: ^1.2.2
-  permission_handler: ^11.3.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
