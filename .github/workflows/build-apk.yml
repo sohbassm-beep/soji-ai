@@ -1,0 +1,32 @@
+name: Build Soji AI APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lib/**'
+      - 'pubspec.yaml'
+      - '.github/workflows/build-apk.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Generate Android platform
+        run: flutter create --platforms=android --org com.soji --project-name soji_ai .
+      - name: Install packages
+        run: flutter pub get
+      - name: Build APK
+        run: flutter build apk --release --dart-define=API_BASE_URL=${{ vars.API_BASE_URL }}
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: soji-ai-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
