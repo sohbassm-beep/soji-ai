@@ -20,6 +20,16 @@ jobs:
           cache: true
       - name: Generate Android platform
         run: flutter create --platforms=android --org com.soji --project-name soji_ai .
+      - name: Add microphone permission
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          marker = '<manifest xmlns:android="http://schemas.android.com/apk/res/android">'
+          s = s.replace(marker, marker + '\\n    <uses-permission android:name="android.permission.RECORD_AUDIO"/>')
+          p.write_text(s)
+          PY
       - name: Install packages
         run: flutter pub get
       - name: Build APK
