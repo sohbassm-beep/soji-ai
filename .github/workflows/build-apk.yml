@@ -33,7 +33,7 @@ jobs:
       - name: Install packages
         run: flutter pub get
       - name: Build APK
-        run: flutter build apk --release --dart-define=API_BASE_URL=${{ vars.API_BASE_URL }}
+        run: flutter build apk --release --dart-define=API_BASE_URL=https://soji-ai-server.sohbassm.workers.dev
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
