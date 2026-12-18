@@ -31,8 +31,7 @@ class _VoiceScreenState extends State<VoiceScreen> {
     modelExists = await brain.hasModel();
     if (!mounted) return;
     if (modelExists) {
-      setState(() => status = 'مدل روی گوشی پیدا شد؛ در حال بارگذاری...');
-      await _loadModel();
+      setState(() => status = 'مدل روی گوشی پیدا شد؛ برای اجرای آن دکمه بارگذاری را بزن.');
     } else {
       setState(() => status = 'برای شروع، مغز محلی SOJI را دانلود کن.');
     }
