@@ -59,7 +59,7 @@ class SojiLocalBrain {
   Future<void> loadModel() async {
     final file = await _modelFile;
     if (!await file.exists()) throw Exception('مدل هنوز دانلود نشده است.');
-    await _controller.loadModel(modelPath: file.path, threads: 4, contextSize: 2048, gpuLayers: 0);
+    await _controller.loadModel(modelPath: file.path, threads: 2, contextSize: 512, gpuLayers: 0);
     isLoaded = true;
     await restoreMemory();
   }
